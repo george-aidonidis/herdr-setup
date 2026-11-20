@@ -1,0 +1,43 @@
+# herdr config. Every key not set here keeps herdr's default.
+# Full default config with comments: herdr --default-config
+
+onboarding = false
+
+[theme.custom]
+# Background of the selected agent row and the active space row.
+active_row_bg = "#45475a"
+
+[keys]
+prefix = "ctrl+space"
+
+[ui]
+mouse_capture = true
+# herdr-automatic-rename names new tabs; a prompted name would opt the tab out.
+prompt_new_tab_name = false
+
+# $project and $sep are reported by herdr-context.sh. Rows cannot hold literal
+# text, so the divider between entries is a token too.
+[ui.sidebar.agents]
+row_gap = 0
+rows = [
+  ["state_icon", { token = "terminal_title_stripped", fg = "#ABB2BF", bold = true }],
+  [{ token = "$project", fg = "#89b4fa" }],
+  [{ token = "$sep", dim = true }],
+]
+
+# $title and $projects are reported by herdr-context.sh. herdr's own
+# workspace/branch tokens only reflect the folder a space started in.
+[ui.sidebar.spaces]
+rows = [
+  ["state_icon", { token = "$title", fg = "#ABB2BF", bold = true }],
+  [{ token = "$projects", fg = "#89b4fa" }],
+]
+
+[ui.sound]
+enabled = false
+
+[session]
+resume_agents_on_restore = true
+
+[experimental]
+pane_history = true
