@@ -120,6 +120,15 @@ if herdr status server >/dev/null 2>&1; then
   bash "$HOOK_DST" refresh && say "herdr: labels refreshed for running agents"
 fi
 
+# 9. Claude Code plugins. Both commands are no-ops when already done.
+if command -v claude >/dev/null 2>&1; then
+  claude plugin marketplace add DietrichGebert/ponytail >/dev/null
+  claude plugin install ponytail@ponytail >/dev/null
+  say "claude plugin: ponytail ready"
+else
+  say "claude plugin: claude not on PATH, skipped ponytail"
+fi
+
 cat <<EOF
 
 Done. Open a new shell (or: source $rc), then run: herdr

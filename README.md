@@ -56,6 +56,7 @@ Stopping and resuming the same container needs none of this: everything lives in
 4. Copies `herdr-context.sh` to `~/.claude/hooks/` and registers it as a `PostToolUse` and `SessionStart` hook in `~/.claude/settings.json`. Other settings are kept.
 5. Installs `config.toml` as `~/.config/herdr/config.toml`. An existing file is backed up first.
 6. If herdr is running, reloads the config and labels the agents already running.
+7. Installs the [ponytail](https://github.com/DietrichGebert/ponytail) Claude Code plugin (`claude plugin install ponytail@ponytail`), if `claude` is on PATH.
 
 Every step checks before it changes anything, so running it again is safe.
 
@@ -87,3 +88,4 @@ Counts live in `~/.local/state/herdr-context/`. `herdr-context.sh refresh` rebui
 2. Delete `~/.claude/hooks/herdr-context.sh` and `~/.local/state/herdr-context/`.
 3. Restore your herdr config from the `config.toml.bak-*` backup.
 4. Remove the plugin as its README describes, and the `herdr-automatic-rename` block from your shell rc file.
+5. `claude plugin uninstall ponytail@ponytail` and `claude plugin marketplace remove ponytail`.
